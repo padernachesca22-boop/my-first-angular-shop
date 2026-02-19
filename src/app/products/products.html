@@ -1,0 +1,82 @@
+<div class="shop-container">
+
+  
+  <div class="shop-header">
+    <h1>🛍 My Angular Coffee Shop</h1>
+    <button class="cart-button" (click)="showCart = !showCart">
+      🛒 Cart ({{ cart.length }})
+    </button>
+  </div>
+
+ 
+  <div class="filter-buttons">
+    <button (click)="selectedCategory='All'">All</button>
+    <button (click)="selectedCategory='Electronics'">Drinks</button>
+    <button (click)="selectedCategory='Accessories'">Breads</button>
+  </div>
+
+
+  <div class="products">
+
+    <div class="product-card"
+         *ngFor="let item of products"
+         [hidden]="selectedCategory !== 'All' && item.category !== selectedCategory">
+
+      <img [src]="item.image">
+
+      <h3>{{ item.name }}</h3>
+      <p class="price">₱{{ item.price }}</p>
+
+      <p *ngIf="item.available; else outStock" class="available">
+        ✔ Available
+      </p>
+
+      <ng-template #outStock>
+        <p class="out-stock">✖ Out of Stock</p>
+      </ng-template>
+
+      <button
+        (click)="addToCart(item)"
+        [disabled]="!item.available">
+        Add to Cart
+      </button>
+
+    </div>
+
+  </div>
+
+  
+  <div class="cart-panel" [class.open]="showCart">
+
+    <h2>Your Cart</h2>
+
+    <div *ngIf="cart.length === 0">Cart is empty.</div>
+
+    <div *ngFor="let item of cart; let i = index" class="cart-item">
+      {{ item.name }} - ₱{{ item.price }}
+      <button class="remove-btn" (click)="removeFromCart(i)">X</button>
+    </div>
+
+    <h3>Total: ₱{{ totalPrice }}</h3>
+
+    <button 
+      class="checkout-btn" 
+      (click)="checkout()" 
+      [disabled]="cart.length === 0">
+      Checkout
+    </button>
+
+  </div>
+
+  
+  <div class="modal" *ngIf="showCheckout">
+    <div class="modal-content">
+      <h2>Confirm Order</h2>
+      <p>Total Amount: ₱{{ totalPrice }}</p>
+      <button (click)="confirmCheckout()">Confirm</button>
+      <button (click)="showCheckout=false">Cancel</button>
+    </div>
+  </div>
+
+</div>
+
